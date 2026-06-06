@@ -53,6 +53,19 @@ def main():
         else:
             result = "Unknown operation"
 
+    if isinstance(result, (int, float)):
+        print(f"\nCalculated: {result}")
+        print("Apply inverse? Options: additive, multiplicative, none")
+        inverse = input("Enter inverse (or press Enter to skip): ").strip().lower()
+
+        if inverse == "additive":
+            result = -result
+        elif inverse == "multiplicative":
+            if result == 0:
+                result = "Error: Cannot take multiplicative inverse of 0"
+            else:
+                result = 1 / result
+
     print(f"\nResult: {result}")
 
 if __name__ == "__main__":
